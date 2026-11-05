@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b3tm4t4lr5o5"]
+
+[ext_resource type="Script" uid="uid://5gd3qp1jeewt" path="res://terrain.gd" id="1_206su"]
+
+[node name="Node3D" type="Node3D" unique_id=16037614]
+
+[node name="Terrain" type="Node3D" parent="." unique_id=754608501]
+script = ExtResource("1_206su")
