@@ -5,16 +5,16 @@ extends Node3D
 @export var resolution := 100
 @export var size := 20.0
 @export var noise: FastNoiseLite
+@export var material: ShaderMaterial
 var mesh_instance: MeshInstance3D
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	mesh_instance = MeshInstance3D.new()
+	mesh_instance.material_override = material
 	add_child(mesh_instance)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	mesh_instance.mesh = make_mesh()
 

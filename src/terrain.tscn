@@ -1,8 +1,26 @@
 [gd_scene format=3 uid="uid://b3tm4t4lr5o5"]
 
 [ext_resource type="Script" uid="uid://5gd3qp1jeewt" path="res://terrain.gd" id="1_206su"]
+[ext_resource type="Shader" uid="uid://ci66awund52v8" path="res://terrain_color.gdshader" id="2_0u6kl"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_206su"]
+noise_type = 0
+frequency = 0.04
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_206su"]
+render_priority = 0
+shader = ExtResource("2_0u6kl")
+shader_parameter/low_elevation_color = Color(0.16, 0.42, 0.15, 1)
+shader_parameter/high_elevation_color = Color(0.58, 0.52, 0.36, 1)
+shader_parameter/steep_slope_color = Color(0.38, 0.37, 0.35, 1)
+shader_parameter/low_elevation = -4.0
+shader_parameter/high_elevation = 4.0
+shader_parameter/slope_start_degrees = 25.0
+shader_parameter/slope_full_degrees = 50.0
 
 [node name="Node3D" type="Node3D" unique_id=16037614]
 
 [node name="Terrain" type="Node3D" parent="." unique_id=754608501]
 script = ExtResource("1_206su")
+noise = SubResource("FastNoiseLite_206su")
+material = SubResource("ShaderMaterial_206su")
