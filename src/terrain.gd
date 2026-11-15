@@ -2,11 +2,13 @@ extends Node3D
 
 
 @export var height_scale := 8.0
-@export var resolution := 100
+@export var resolution := 200
 @export var size := 20.0
+@export var movement_speed := 10.0
 @export var noise: FastNoiseLite
 @export var material: ShaderMaterial
 var mesh_instance: MeshInstance3D
+var terrain_offset := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -16,10 +18,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	mesh_instance.mesh = make_mesh()
+	var movement := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	if movement != Vector2.ZERO:
+		terrain_offset += movement * movement_speed * delta
+
+	if mesh_instance.mesh == null or movement != Vector2.ZERO:
+		mesh_instance.mesh = make_mesh()
 
 func height(x: float, z: float) -> float:
-	return noise.get_noise_2d(x, z) * height_scale
+	return noise.get_noise_2d(x + terrain_offset.x, z + terrain_offset.y) * height_scale
 
 func point(x: float, z: float) -> Vector3:
 	return Vector3(x, height(x, z), z)

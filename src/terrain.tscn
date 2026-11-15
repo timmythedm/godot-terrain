@@ -5,22 +5,29 @@
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_206su"]
 noise_type = 0
-frequency = 0.04
+frequency = 0.05
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_206su"]
 render_priority = 0
 shader = ExtResource("2_0u6kl")
-shader_parameter/low_elevation_color = Color(0.16, 0.42, 0.15, 1)
-shader_parameter/high_elevation_color = Color(0.58, 0.52, 0.36, 1)
-shader_parameter/steep_slope_color = Color(0.38, 0.37, 0.35, 1)
+shader_parameter/low_elevation_color = Color(0.18, 0.3, 0.13, 1)
+shader_parameter/high_elevation_color = Color(0.52, 0.47, 0.36, 1)
+shader_parameter/mid_elevation_color = Color(0.38, 0.4, 0.23, 1)
+shader_parameter/peak_elevation_color = Color(0.72, 0.7, 0.64, 1)
+shader_parameter/steep_slope_color = Color(0.36, 0.34, 0.3, 1)
 shader_parameter/low_elevation = -4.0
 shader_parameter/high_elevation = 4.0
-shader_parameter/slope_start_degrees = 25.0
-shader_parameter/slope_full_degrees = 50.0
+shader_parameter/slope_start_degrees = 55.0
+shader_parameter/slope_full_degrees = 75.0
 
 [node name="Node3D" type="Node3D" unique_id=16037614]
 
 [node name="Terrain" type="Node3D" parent="." unique_id=754608501]
 script = ExtResource("1_206su")
+size = 100.0
 noise = SubResource("FastNoiseLite_206su")
 material = SubResource("ShaderMaterial_206su")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=672760813]
+transform = Transform3D(1, 0, 0, 0, 0.8141155, 0.58070296, 0, -0.58070296, 0.8141155, 0, 12, 17)
+current = true
