@@ -31,3 +31,14 @@ material = SubResource("ShaderMaterial_206su")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=672760813]
 transform = Transform3D(1, 0, 0, 0, 0.8141155, 0.58070296, 0, -0.58070296, 0.8141155, 0, 12, 17)
 current = true
+
+[node name="directional light" type="OmniLight3D" parent="." unique_id=1085695132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.289, 232.605, 200)
+light_energy = 25.0
+omni_range = 1000.0
+omni_attenuation = 0.5
+
+[node name="top light" type="OmniLight3D" parent="." unique_id=1202599472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 285.05826, 0)
+omni_range = 1000.0
+omni_attenuation = 0.1

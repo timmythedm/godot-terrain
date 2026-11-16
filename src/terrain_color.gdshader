@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled;
+render_mode cull_disabled;
 
 uniform vec3 low_elevation_color : source_color = vec3(0.18, 0.30, 0.13);
 uniform vec3 high_elevation_color : source_color = vec3(0.52, 0.47, 0.36);
