@@ -11,10 +11,24 @@ uniform float high_elevation = 4.0;
 uniform float slope_start_degrees = 55.0;
 uniform float slope_full_degrees = 75.0;
 
+uniform sampler2D terrain_texture : source_color, repeat_enable;
+uniform float texture_strength = 0.5;
+
 varying float terrain_elevation;
 
 void vertex() {
 	terrain_elevation = VERTEX.y;
+}
+
+vec3 texturize(vec3 base_color, vec3 tex_color) {
+	return (
+		base_color
+		* mix(
+			1.0,
+			10.0 * dot(tex_color, vec3(0.2126, 0.7152, 0.0722)),
+			texture_strength
+		)
+	);
 }
 
 void fragment() {
@@ -26,5 +40,6 @@ void fragment() {
 	float slope_degrees = degrees(acos(clamp(abs(world_normal.y), 0.0, 1.0)));
 	float slope_blend = smoothstep(slope_start_degrees, slope_full_degrees, slope_degrees);
 	ALBEDO = mix(elevation_color, steep_slope_color, slope_blend * 0.35);
+	ALBEDO = texturize(ALBEDO, texture(terrain_texture, UV).rgb);
 	ROUGHNESS = 1.0;
 }

@@ -32,7 +32,7 @@ func point(x: float, z: float) -> Vector3:
 	return Vector3(x, height(x, z), z)
 
 func uv(x: float, z: float) -> Vector2:
-	return Vector2(x, z) / 16.0
+	return Vector2(x, z) / 10.0
 
 func add_vertex(surface: SurfaceTool, x: float, z: float) -> void:
 	surface.set_uv(uv(x, z))
