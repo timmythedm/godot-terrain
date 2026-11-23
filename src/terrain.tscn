@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5gd3qp1jeewt" path="res://terrain.gd" id="1_206su"]
 [ext_resource type="Shader" uid="uid://ci66awund52v8" path="res://terrain_color.gdshader" id="2_0u6kl"]
+[ext_resource type="Texture2D" uid="uid://blbqdsxej8arb" path="res://dirt.png" id="3_avahw"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_206su"]
 noise_type = 3
@@ -19,6 +20,8 @@ shader_parameter/low_elevation = -4.0
 shader_parameter/high_elevation = 5.0
 shader_parameter/slope_start_degrees = 55.0
 shader_parameter/slope_full_degrees = 75.0
+shader_parameter/terrain_texture = ExtResource("3_avahw")
+shader_parameter/texture_strength = 0.5
 
 [node name="Node3D" type="Node3D" unique_id=16037614]
 
@@ -33,13 +36,13 @@ material = SubResource("ShaderMaterial_206su")
 transform = Transform3D(1, 0, 0, 0, 0.8141155, 0.58070296, 0, -0.58070296, 0.8141155, 0, 12, 17)
 current = true
 
-[node name="directional light" type="OmniLight3D" parent="." unique_id=1085695132]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178.289, 232.605, 200)
-light_energy = 25.0
-omni_range = 1000.0
-omni_attenuation = 0.5
+[node name="directional light" type="DirectionalLight3D" parent="." unique_id=145399523]
+transform = Transform3D(0.7466382, -0.47528887, 0.46543726, 0, 0.69966334, 0.71447265, -0.66523033, -0.5334526, 0.5223954, 178.289, 232.605, 200)
+light_energy = 1.8
+directional_shadow_max_distance = 200.0
 
 [node name="top light" type="OmniLight3D" parent="." unique_id=1202599472]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 285.05826, 0)
+light_energy = 0.3
 omni_range = 1000.0
-omni_attenuation = 0.1
+omni_attenuation = 0.0
