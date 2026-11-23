@@ -31,6 +31,13 @@ func height(x: float, z: float) -> float:
 func point(x: float, z: float) -> Vector3:
 	return Vector3(x, height(x, z), z)
 
+func uv(x: float, z: float) -> Vector2:
+	return Vector2(x + terrain_offset.x, z + terrain_offset.y) / 10.0
+
+func add_vertex(surface: SurfaceTool, x: float, z: float) -> void:
+	surface.set_uv(uv(x, z))
+	surface.add_vertex(point(x, z))
+
 func make_mesh() -> Mesh:
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -41,19 +48,14 @@ func make_mesh() -> Mesh:
 			var x1 := (float(x + 1) / resolution - 0.5) * size
 			var z0 := (float(z) / resolution - 0.5) * size
 			var z1 := (float(z + 1) / resolution - 0.5) * size
-
-			var p00 := point(x0, z0)
-			var p10 := point(x1, z0)
-			var p01 := point(x0, z1)
-			var p11 := point(x1, z1)
-
-			surface.add_vertex(p00)
-			surface.add_vertex(p01)
-			surface.add_vertex(p10)
-
-			surface.add_vertex(p10)
-			surface.add_vertex(p01)
-			surface.add_vertex(p11)
+			
+			add_vertex(surface, x0, z0)
+			add_vertex(surface, x0, z1)
+			add_vertex(surface, x1, z0)
+			
+			add_vertex(surface, x1, z0)
+			add_vertex(surface, x0, z1)
+			add_vertex(surface, x1, z1)
 
 	surface.index()
 	surface.generate_normals()
